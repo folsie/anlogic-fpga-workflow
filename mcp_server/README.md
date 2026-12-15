@@ -1,6 +1,6 @@
-# 公开 Skills MCP 接口
+# Skills MCP 接口
 
-这个 MCP 服务只读访问本仓库内白名单中的 11 个脱敏 Skills。它不会读取外部目录、环境变量指定的数据源、数据库或作者本地的完整版 Skills。
+这个 MCP 服务只读访问本仓库内白名单中的 11 个 Skills 及其附件。
 
 ## 环境
 
@@ -38,9 +38,9 @@ cwd = "<REPO_ROOT>"
 
 | 工具 | 作用 |
 | --- | --- |
-| `list_skills` | 列出公开快照中的 11 个 Skills |
+| `list_skills` | 列出仓库中的 11 个 Skills |
 | `get_skill` | 读取指定 Skill 的 `SKILL.md` |
 | `list_skill_files` | 列出指定 Skill 内可公开读取的文本文件 |
 | `read_skill_file` | 读取指定 Skill 内的参考文档、模板或脚本 |
 
-服务使用固定 Skill 白名单、文本扩展名白名单、路径越界检查和单文件大小限制。它没有写文件、执行 TD/ModelSim、下载或读取私有知识的能力。
+服务使用固定 Skill 白名单、文本扩展名白名单、路径越界检查和单文件大小限制。它只读取仓库中列出的文件，不提供写入或命令执行能力。
