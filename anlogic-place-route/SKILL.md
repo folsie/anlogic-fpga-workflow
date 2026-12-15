@@ -296,18 +296,15 @@ description: "安路 FPGA 布局布线 flow skill。Use when: 需要执行、排
 ## 与其他 skills 的联动
 
 - 上游通常来自 `anlogic-synthesis`
-- 若问题回溯到时钟/IO/约束策略，联动 `anlogic-timing-constraints`
+- 若问题回溯到时钟/IO/约束策略，回到工程创建或代码设计阶段重新确认约束输入
 - 若问题其实暴露的是旧 `gate.db` 或综合入口不一致，回切 `anlogic-synthesis`
 - place-route 成功后，下一步进入 `anlogic-create-bitstream`
 - 若后续是下载、SVF、AJE、Flash/SRAM，切到 `anlogic-download`
-- 若确认了稳定的物理实现修复路径，联动 `anlogic-learnings`
 
 ## 需要时再读取的 references
 
 - 读取 [references/td-place-route-flow.md](./references/td-place-route-flow.md)
   - 当需要查看官方脚本里的命令顺序、阶段交付、状态文件和停线规则时
-- 读取 [references/td-place-route-warning-playbook.md](./references/td-place-route-warning-playbook.md)
-  - 当日志出现 `PHY-*`、时钟资源、IOCLK、拥塞、hold 等高频告警时
 - 读取 [references/chip-viewer-eco-flow.md](./references/chip-viewer-eco-flow.md)
   - 当需要图形化复查 placement、route、region 约束或 ECO 时
 

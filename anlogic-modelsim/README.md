@@ -9,14 +9,15 @@
 - 已经有 testbench、stimulus、checker 和通过判定
 - 需要生成或修订 `run.do` / `wave.do`
 - 需要明确仿真是通过、失败还是阻塞
-- 需要保留 `.wlf` 并导出 `.vcd` 给后续 `anlogic-wave-signal-analyzer`
+- 需要保留 `.wlf`，并在项目要求时导出 `.vcd` 给可选的波形分析工具
 
 ## 常联动的 skill
 
 - `anlogic-testbench`
 - `anlogic-code-design`
-- `anlogic-wave-signal-analyzer`
-- `anlogic-signal-comparison`
+- `anlogic-project-creation`
+
+波形深度分析和参考信号对比可按项目需要作为可选扩展接入。
 
 ## 主要文件
 

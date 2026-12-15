@@ -12,14 +12,12 @@
 
 ## 常联动的 skill
 
-- `anlogic-design`
+- `anlogic-project-creation`
 - `anlogic-modelsim`
 - `anlogic-place-route`
 - `anlogic-debug`
-- `anlogic-learnings`
 
 ## 主要文件
 
 - `SKILL.md`：主说明与执行约束
 - `references/td-synthesis-flow.md`：综合阶段命令、产物和 marker 判断
-- `references/td-synthesis-warning-playbook.md`：高频 `SYN-*` / PLL / 时钟结构告警排查

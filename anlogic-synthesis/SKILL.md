@@ -324,19 +324,16 @@ description: "安路 FPGA 综合 flow skill。Use when: 需要执行、排查或
 
 ## 与其他 skills 的联动
 
-- 上游通常来自 `anlogic-design`
+- 上游通常来自 `anlogic-project-creation`
 - 若问题还停留在工程创建、器件选择、源文件组织，切到 `anlogic-project-creation`
 - 若需要先做编译/仿真预检，联动 `anlogic-modelsim`
 - 综合成功后，下一步进入 `anlogic-place-route`
 - 若问题已到 `bitgen`、下载、AJE/SVF、Flash/SRAM，切到 `anlogic-create-bitstream` 或 `anlogic-download`
-- 若确认了新的 primitive、wrapper 或稳定修复路径，联动 `anlogic-learnings`
 
 ## 需要时再读取的 references
 
 - 读取 [references/td-synthesis-flow.md](./references/td-synthesis-flow.md)
   - 当需要查看官方脚本里的命令顺序、阶段交付、上下游数据库关系和停线规则时
-- 读取 [references/td-synthesis-warning-playbook.md](./references/td-synthesis-warning-playbook.md)
-  - 当日志出现 `SYN-*`、PLL、时钟结构、multi-driver、SerDes/IOCLK 等高频告警时
 
 ## 约束
 

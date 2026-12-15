@@ -264,14 +264,11 @@ PR bitgen 流说明：
 - 若问题回溯到 route 未放行或 `pr.db` 无效，回切 `anlogic-place-route`
 - 若进入 SRAM/Flash 下载、SVF、AJE、BitWriter/ChipLinker，切到 `anlogic-download`
 - 若进入板级下载、在线调试或 bring-up 现象排查，联动 `anlogic-debug`
-- 若确认了稳定的 bitgen 参数模板、器件特有限制或 debugger 约束，联动 `anlogic-learnings`
 
 ## 需要时再读取的 references
 
 - 读取 [references/td-bitstream-flow.md](./references/td-bitstream-flow.md)
   - 当需要查看官方脚本里的命令顺序、产物定义、上下游关系和停线规则时
-- 读取 [references/td-bitstream-warning-playbook.md](./references/td-bitstream-warning-playbook.md)
-  - 当日志出现 `BIT-*`、RAM 初始化、权限/路径、PCIe bit 配置等高频告警时
 
 ## 约束
 

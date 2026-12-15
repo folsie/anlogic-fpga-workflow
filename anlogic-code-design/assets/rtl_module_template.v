@@ -20,10 +20,10 @@ module module_name #(
     output wire [DATA_WIDTH-1:0] o_data
 );
 
-reg [DATA_WIDTH-1:0] data_r;
-reg                  data_valid_r;
-reg [DATA_WIDTH-1:0] output_data_r;
-reg                  output_data_valid_r;
+reg [DATA_WIDTH-1:0] data_r;               // 暂存输入数据
+reg                  data_valid_r;         // 暂存输入有效标记
+reg [DATA_WIDTH-1:0] output_data_r;        // 对外输出的数据
+reg                  output_data_valid_r;  // 对外输出有效标记
 
 assign o_data_valid = output_data_valid_r;
 assign o_data = output_data_r;
@@ -35,36 +35,36 @@ initial begin
     output_data_valid_r = 1'b0;
 end
 
-always @(posedge i_clk or negedge i_rst_n) begin
-    if (!i_rst_n) begin
-        data_r <= {DATA_WIDTH{1'b0}};
-    end else begin
-        data_r <= i_data;
+always @(posedge i_clk or negedge i_rst_n)
+    begin
+        if (i_rst_n==1'b0)
+            data_r <= {DATA_WIDTH{1'b0}};
+        else
+            data_r <= i_data;
     end
-end
 
-always @(posedge i_clk or negedge i_rst_n) begin
-    if (!i_rst_n) begin
-        data_valid_r <= 1'b0;
-    end else begin
-        data_valid_r <= i_data_valid;
+always @(posedge i_clk or negedge i_rst_n)
+    begin
+        if (i_rst_n==1'b0)
+            data_valid_r <= 1'b0;
+        else
+            data_valid_r <= i_data_valid;
     end
-end
 
-always @(posedge i_clk or negedge i_rst_n) begin
-    if (!i_rst_n) begin
-        output_data_r <= {DATA_WIDTH{1'b0}};
-    end else begin
-        output_data_r <= data_r;
+always @(posedge i_clk or negedge i_rst_n)
+    begin
+        if (i_rst_n==1'b0)
+            output_data_r <= {DATA_WIDTH{1'b0}};
+        else
+            output_data_r <= data_r;
     end
-end
 
-always @(posedge i_clk or negedge i_rst_n) begin
-    if (!i_rst_n) begin
-        output_data_valid_r <= 1'b0;
-    end else begin
-        output_data_valid_r <= data_valid_r;
+always @(posedge i_clk or negedge i_rst_n)
+    begin
+        if (i_rst_n==1'b0)
+            output_data_valid_r <= 1'b0;
+        else
+            output_data_valid_r <= data_valid_r;
     end
-end
 
 endmodule

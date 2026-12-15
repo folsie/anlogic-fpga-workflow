@@ -1,6 +1,6 @@
 ---
 name: anlogic-needs-analysis
-description: Use when Anlogic FPGA work still needs requirement decomposition, device and resource judgment, interface analysis, module partitioning, timing/data-flow planning, or upstream design direction. This stage must decide when the requirement is clear enough to hand off either to `anlogic-python-signal-pre-research` for a reference timing baseline or to later specialist Anlogic skills.
+description: Use when Anlogic FPGA work still needs requirement decomposition, device and resource judgment, interface analysis, module partitioning, timing/data-flow planning, or upstream design direction before RTL design begins.
 ---
 
 # Anlogic FPGA Needs Analysis Skill
@@ -43,15 +43,13 @@ Turn user requirements into engineering-input conclusions and decide whether the
 - Define module partitioning, data flow, and control flow
 - State clocks, resets, buffering, and throughput assumptions
 - Recommend primitives, hard IP, wrappers, and TD IP priorities
-- Decide whether the requirement is already specific enough to build a Python reference timing baseline
+- Decide whether the requirement is ready for RTL design and whether an optional reference model would reduce risk
 
-## Frequent Downstream Skills
+## Downstream Skills
 
-- `anlogic-python-signal-pre-research`
-- `anlogic-design`
 - `anlogic-code-design`
 - `anlogic-project-creation`
-- `anlogic-timing-constraints`
+- optional reference-model or timing-constraint skills when they are installed
 
 ## Default Flow
 
@@ -61,12 +59,12 @@ Turn user requirements into engineering-input conclusions and decide whether the
 4. Form module partitioning, top-level architecture, and data flow.
 5. Produce primitive/IP/wrapper guidance.
 6. Decide whether the requirement has reached signal-and-timing granularity.
-7. If yes, hand off to `anlogic-python-signal-pre-research` before `anlogic-code-design`.
+7. If yes, hand off to `anlogic-code-design`; optionally create a reference model first when the project needs one.
 8. If not, keep the task in this stage until the decomposition is complete.
 
-## Mandatory Handoff Rule
+## Optional Reference Model
 
-When the requirement has already been decomposed into key signals, sequencing assumptions, time range, and sampling intent, do not jump directly into RTL. Hand off to `anlogic-python-signal-pre-research` first so the flow gets a saved reference-waveform baseline.
+When signal timing or numerical behavior needs an independent baseline, create and save a reference model before RTL. The base public workflow does not require a separate reference-model skill.
 
 ## Output Requirements
 
@@ -79,7 +77,7 @@ At minimum, output:
 - major data flow and control flow
 - primitive / hard IP / wrapper / TD IP guidance for `anlogic-code-design`
 - project-input guidance for `anlogic-project-creation`
-- stage-routing guidance stating whether `anlogic-python-signal-pre-research` is now required
+- stage-routing guidance stating whether an optional reference model is recommended
 - fixed summary fields:
   - `current_stage`
   - `goal`
@@ -92,17 +90,15 @@ At minimum, output:
 ## Routing Rules
 
 - Requirement or board context is still unclear: stay in this skill
-- Requirement is decomposed to signal timing and sequence level: hand off to `anlogic-python-signal-pre-research`
-- Requirement is clear enough for orchestration decisions: coordinate with `anlogic-design`
-- Only after the reference baseline is ready should the flow move into `anlogic-code-design`
+- Requirement is decomposed to signal timing and sequence level: hand off to `anlogic-code-design`
+- A reference model is required by the project: create it before RTL and record it in the stage summary
+- Requirement is still incomplete: stay in this skill
 
-## 2026-05-06 Rule: DDR Hard-IP Identity Lock
+## Hard-IP Input Lock
 
-- For DDR-class projects, needs analysis must explicitly lock:
-  - board identity
+- For hard-IP memory projects, needs analysis must explicitly lock:
   - exact device and package
-  - DDR generation
-  - whether the DDR subsystem is hard-IP based
-- If the DDR subsystem is hard-IP based, state explicitly whether DDR pins are expected to be defined by top-level hard-IP hookup rather than normal board ADC/SDC IO planning.
-- Do not allow later stages to infer this from examples. Put it in the needs-analysis conclusion.
-- If two boards use different hard-IP DDR generations or different device/package bindings, treat them as different platform baselines even when their surrounding benchmark structure looks similar.
+  - memory generation and interface requirements
+  - whether the subsystem is hard-IP based
+- State whether pins are defined by the hard-IP hookup or by normal project constraints.
+- Put these decisions in the needs-analysis conclusion instead of inferring them from an example project.

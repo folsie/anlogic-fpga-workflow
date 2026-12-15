@@ -13,14 +13,12 @@
 ## 常联动的 skill
 
 - `anlogic-synthesis`
-- `anlogic-timing-constraints`
+- `anlogic-project-creation`
 - `anlogic-create-bitstream`
 - `anlogic-download`
-- `anlogic-learnings`
 
 ## 主要文件
 
 - `SKILL.md`：主说明与执行边界
 - `references/td-place-route-flow.md`：物理实现命令、交付物与上下游关系
-- `references/td-place-route-warning-playbook.md`：高频 `PHY-*` 告警分流
 - `references/chip-viewer-eco-flow.md`：Chip Viewer / ECO 复查路径

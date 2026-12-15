@@ -1,21 +1,7 @@
-# Version History
+# Public Snapshot Version
 
-## Current Version: 1.0.0
+- Source version: `1.0.0`
+- Edition: sanitized historical snapshot
+- Source snapshot: `4a8a95b3c7408b51c6f0709a1bf9eed9498b9407`
 
-Last Updated: 2026-05-06T00:00:00+08:00
-
----
-
-## Version Log
-
-### [1.0.0] - 2026-05-06T00:00:00+08:00
-
-**Type**: Initial Release
-
-**Changes**:
-- Added version tracking for `anlogic-modelsim`.
-- Upgraded the stage to preserve `.wlf` and report `.vcd` export readiness for downstream signal analysis.
-
-**Author**: codex
-
----
+Internal changelog, learning logs, cases, and operational history are intentionally excluded.

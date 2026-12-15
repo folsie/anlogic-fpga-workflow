@@ -1,38 +1,50 @@
 # anlogic-fpga-workflow
 
-`anlogic-fpga-workflow` 是一个面向安路 FPGA 交付流程的 Agent/AI 驱动编排仓库，用来把需求分析、RTL 设计、testbench、ModelSim 验证、TD 建工程、综合、布局布线、bitstream、下载与板级联调整理成可执行的阶段化工作流。
+这是一个面向安路 FPGA S0-S8 交付流程的公开 skill 快照，用于展示需求分析、RTL、testbench、ModelSim、TD 工程、综合、布局布线、bitstream、下载和板级调试之间的阶段边界。
 
-## 1. Agent / AI 驱动构建成果
+> 本仓库是经过脱敏的历史快照，不是作者当前使用的最新版本，也不包含内部完整版能力。
 
-本仓库聚焦于把复杂 FPGA 项目拆成可判断、可放行、可追踪的阶段任务，当前主要成果包括：
+## 包含的 skills
 
-- 阶段化工作流编排：将完整交付路径拆分为 S0 到 S8，明确每一阶段的目标、输入、输出与放行条件。
-- 技能路由机制：根据当前阻塞点，把任务路由到需求分析、代码设计、testbench、仿真、工程创建、综合、实现、bitgen、下载等专门 skill。
-- 阶段边界约束：避免跳阶段、避免以后续结果掩盖前序错误，确保每一步都有最小证据和结论。
-- 标准化 summary 模板：统一输出 `current_stage`、`goal`、`confirmed_constraints`、`artifacts`、`decision`、`blocking_reason`、`next_action` 等字段，方便复盘与接力。
-- 上下文预算控制：优先读取阶段 summary 和关键索引，减少无效上下文，提升 Agent 协作效率和稳定性。
+| 阶段 | Skill | 主要职责 |
+| --- | --- | --- |
+| 编排 | `anlogic-fpga-workflow` | 判断阶段、执行门禁、路由下一步 |
+| S0 | `anlogic-needs-analysis` | 需求、器件、接口和资源约束分析 |
+| S1 | `anlogic-code-design` | RTL 设计和设计交付 |
+| S2 | `anlogic-testbench` | stimulus、checker 和通过判据 |
+| S3 | `anlogic-modelsim` | 仿真脚本、执行和放行结论 |
+| S4 | `anlogic-project-creation` | 从已验证输入创建 TD 工程 |
+| S5 | `anlogic-synthesis` | 综合执行与放行判断 |
+| S6 | `anlogic-place-route` | 布局布线与物理实现放行 |
+| S7 | `anlogic-create-bitstream` | bitstream 生成与交付 |
+| S8 | `anlogic-download` | 下载链路和下载动作判断 |
+| S8 | `anlogic-debug` | 下载后的板级调试与波形观察 |
 
-## 2. 参考步骤
+## 使用方式
 
-如果你想参考这个仓库的方法来组织自己的 FPGA 项目，可以按下面顺序理解：
+1. 将需要的 skill 目录复制到本地 Codex skills 目录，或直接把本仓库作为只读参考。
+2. 从 `anlogic-fpga-workflow` 开始判定当前阶段。
+3. 每个阶段只消费上游已放行的工件，并输出阶段结论和下一步动作。
+4. 示例中的 `<TD_ROOT>`、`<MODELSIM_ROOT>`、`<MODELSIM_LIB_ROOT>` 和 `<PROJECT_ROOT>` 必须替换为使用者自己的路径。
 
-1. 先阅读工作流定义，明确 S0-S8 各阶段分别解决什么问题。
-2. 再确认每个阶段对应的 skill、最小签收物和放行门禁。
-3. 使用统一的阶段 summary 模板，沉淀每一步的证据、结论和下一动作。
-4. 把知识索引、历史案例和项目特例收敛到可复用的 note，而不是堆在主流程里。
+## 可选扩展
 
-## 3. 使用步骤
+本快照只提供基础闭环。参考模型、波形深度分析、信号对比、专门的 IP tooling 和约束 skill 可按项目需要另行接入，但不是本仓库基础流程的强制依赖。
 
-按下面方式使用这个工作流：
+## 明确排除
 
-1. 从 S0 开始，先完成需求规格化，明确器件、接口、时钟、资源和交付目标。
-2. 进入 S1-S3，依次完成 RTL 设计、testbench 生成和仿真放行。
-3. 仿真放行后，再进入 S4-S7，完成 TD 工程创建、综合、布局布线和 bitstream 生成。
-4. 最后在 S8 做下载与板级验证，并把下载结果与板级功能结果分开判断。
-5. 每个阶段结束后，写入对应 summary，作为下一阶段唯一优先输入。
+公开快照不包含：
 
-## 4. 适用场景
+- 数据库、知识库、非公开业务资料、业务台账和内部文档；
+- `.learnings`、错误案例、功能请求、复盘和历史经验记录；
+- 本机绝对路径、人员身份、项目或板卡特例；
+- 日志、波形、构建输出、压缩包和其他二进制工件；
+- 作者当前使用的最新或内部完整版 skill。
 
-- 希望把安路 FPGA 项目做成标准化可复制流程的团队
-- 需要多个 Agent / AI 协同推进同一交付链路的场景
-- 想降低上下文混乱、阶段跳转和问题定位成本的工程实践
+## 版本来源
+
+技能内容以源仓库提交 `4a8a95b3c7408b51c6f0709a1bf9eed9498b9407` 为历史基线，并针对公开分享做了脱敏、路径泛化和基础闭环兼容调整。
+
+## License
+
+MIT

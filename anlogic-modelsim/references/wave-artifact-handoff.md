@@ -29,4 +29,5 @@ Every ModelSim conclusion should state:
 - whether `.wlf` is preserved
 - whether `.vcd` export succeeded
 - saved artifact paths
-- whether the flow may proceed to `anlogic-wave-signal-analyzer`
+- whether the flow may proceed to `anlogic-project-creation`
+- whether an optional waveform-analysis step is requested by the project

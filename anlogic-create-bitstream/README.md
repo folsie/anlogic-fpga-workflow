@@ -15,10 +15,8 @@
 - `anlogic-place-route`
 - `anlogic-download`
 - `anlogic-debug`
-- `anlogic-learnings`
 
 ## 主要文件
 
 - `SKILL.md`：主说明与执行边界
 - `references/td-bitstream-flow.md`：bitgen 命令、交付物与上下游关系
-- `references/td-bitstream-warning-playbook.md`：高频 `BIT-*` 告警分流

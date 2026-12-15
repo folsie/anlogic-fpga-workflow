@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anlogic FPGA Workflow"
+  short_description: "Route staged Anlogic FPGA work with compact release gates"
+  default_prompt: "Act as the thin Anlogic FPGA workflow orchestrator: identify the current stage, use the latest stage summary plus minimal fresh evidence, decide release or block, and route to the next skill without repeating downstream methodology."

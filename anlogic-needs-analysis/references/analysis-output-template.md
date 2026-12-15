@@ -78,14 +78,14 @@
 - 时钟约束风险
 - 未确认信息
 
-## 10. 交给 `anlogic-python-signal-pre-research` 的参考模型输入
+## 10. 可选参考模型输入
 
 - 关键输入 / 输出 / 内部信号清单
 - 每个关键信号的位宽、方向、默认值
 - 关键时间段、采样粒度、时间单位
 - 重要状态切换和时序假设
 - 建议优先覆盖的参考场景
-- 是否已经满足进入参考模型关卡的条件
+- 是否需要参考模型，以及是否已经具备建模条件
 
 ## 11. 交给 `anlogic-code-design` 的 primitive / 硬核 / IP / wrapper 建议
 
@@ -102,10 +102,10 @@
 - 需要的目录结构建议
 - 需要纳入工程的 RTL / 约束 / IP / wrapper 类型
 
-## 13. 交给 `anlogic-design` 的编排与放行提示
+## 13. 编排与放行提示
 
 - 当前建议先进入的下一 skill
-- 是否必须先进入 `anlogic-python-signal-pre-research`
+- 是否建议先建立参考模型
 - 是否允许直接进入 `anlogic-code-design`
 - 当前最主要风险
 
@@ -118,6 +118,5 @@
 - 没有接口判断
 - 没有模块划分
 - 没有数据流
-- 没有给 `anlogic-python-signal-pre-research` 的信号与时序输入
 - 没有给 `anlogic-code-design` 的 primitive / IP / wrapper 建议
-- 没有给 `anlogic-design` 的编排与放行提示
+- 没有编排与放行提示

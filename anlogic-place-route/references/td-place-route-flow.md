@@ -29,7 +29,7 @@
 
 ## 官方脚本来源
 
-以下结论依据 `D:\work\TD\6.2.1\scripts`：
+以下结论依据 `<TD_ROOT>\scripts`：
 
 - `DefaultFlow.tcl`
 - `PRFlow.tcl`
@@ -185,7 +185,7 @@ set_param place seed $seed
 ### place-route 的上游
 
 - `anlogic-synthesis`
-- 必要时 `anlogic-timing-constraints`
+- 必要时回到 `anlogic-project-creation` 重新确认约束输入
 
 ### place-route 的直接下游
 

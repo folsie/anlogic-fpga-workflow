@@ -1,6 +1,6 @@
 ---
 name: anlogic-project-creation
-description: Use when Anlogic FPGA verification is already complete and Codex needs to create the TD project from validated design inputs, constraints, IP, and wrappers. This stage begins only after `anlogic-modelsim`, `anlogic-wave-signal-analyzer`, and `anlogic-signal-comparison` have produced a clean release conclusion.
+description: Use when Anlogic FPGA verification is complete and Codex needs to create the TD project from validated RTL, constraints, IP, wrappers, and a clean `anlogic-modelsim` release conclusion.
 ---
 
 # Anlogic FPGA TD Project Creation Skill
@@ -13,7 +13,7 @@ Turn validated design inputs into a synthesis-ready TD project without re-openin
 
 ## Inputs
 
-- the latest `doc/stage-S3-summary.md` and comparison release conclusion
+- the latest `doc/stage-S3-summary.md` and simulation release conclusion
 - device, package, speed, constraints, IP, wrappers, and validated RTL inputs
 
 ## Boundaries
@@ -21,7 +21,7 @@ Turn validated design inputs into a synthesis-ready TD project without re-openin
 - do not redesign RTL architecture
 - do not replace requirement analysis
 - do not replace testbench or simulation release
-- do not use project creation as a workaround for failed comparison
+- do not use project creation as a workaround for failed verification
 
 ## Outputs
 
@@ -31,18 +31,16 @@ Turn validated design inputs into a synthesis-ready TD project without re-openin
 
 ## Not Doing
 
-- not reopening large historical layouts before checking indexes and stage summaries
+- not reopening unrelated layouts before checking the stage summary
 
 ## Upstream Inputs
 
 Prefer inputs from:
 - `anlogic-needs-analysis`: device, resources, interfaces, clocks, and primitive guidance
-- `anlogic-python-signal-pre-research`: saved reference signal baseline
 - `anlogic-code-design`: RTL structure and wrapper choices
 - `anlogic-modelsim`: simulation conclusion and preserved waveform artifacts
-- `anlogic-signal-comparison`: clean pass result
 
-If the comparison gate has not passed, do not enter this stage.
+If the ModelSim gate has not passed, do not enter this stage. Optional reference-model or signal-comparison evidence may be included when the project uses it.
 
 ## Responsibilities
 
@@ -52,17 +50,18 @@ If the comparison gate has not passed, do not enter this stage.
 - Import RTL, constraints, IP, wrappers, and include paths
 - Prepare the project inputs for synthesis and later implementation
 - Keep the standard root structure such as `doc/src/tb/msim/prj/bit/constrain`
+- Preserve the released `anlogic-code-design` interface contract; do not silently reshape top-level external LVDS ports during project materialization
 
 ## Not Responsible For
 
 - Do not redesign RTL architecture
 - Do not replace requirement analysis
 - Do not replace testbench or simulation release
-- Do not use project creation as a workaround for failed comparison
+- Do not use project creation as a workaround for failed verification
 
 ## Default Flow
 
-1. Confirm `anlogic-signal-comparison` has passed.
+1. Confirm `anlogic-modelsim` has passed.
 2. Lock device, package, and speed grade.
 3. Establish the project directory structure.
 4. Clean only unrelated stale implementation leftovers that would pollute the current project audit.
@@ -72,16 +71,18 @@ If the comparison gate has not passed, do not enter this stage.
 ## Gate Rules
 
 - If requirement inputs are incomplete: go back to `anlogic-needs-analysis`
-- If the reference baseline is missing or wrong: go back to `anlogic-python-signal-pre-research`
 - If RTL or interfaces are still changing: go back to `anlogic-code-design`
-- If simulation artifacts or comparison are not clean: go back to `anlogic-modelsim`, `anlogic-wave-signal-analyzer`, or `anlogic-signal-comparison`
-- Only a clean comparison pass may release to this stage
+- If TD project import, constraint hookup, or legacy project reuse would require re-adding top-level LVDS `N` ports or keeping `generate` / `genvar` / `endgenerate` in self-written engineering RTL under `src/`, go back to `anlogic-code-design`
+- If simulation artifacts are not clean: go back to `anlogic-modelsim`
+- Only a clean simulation pass may release to this stage; optional comparison gates remain project-specific
 
 ## Strong Rules
 
 - Use `constrain/` as the main constraints directory for new projects.
 - Do not delete ModelSim artifacts such as `work/`, `transcript`, or `.wlf`; those remain owned by the simulation and waveform-analysis stages.
 - Only clean unrelated stale implementation leftovers after confirming they are not part of the current verification evidence.
+- Do not add top-level external LVDS `N` ports just to "complete" differential pairs during TD project creation; if the device, IP, or constraints need differential pairing, handle it in constraints, IP configuration, or internal wrapper / primitive connections instead of changing the released top-level code interface.
+- Do not treat project creation as a place to accept self-written engineering RTL under `src/` that still contains `generate` / `genvar` / `endgenerate`; that remains a code-design gate, not a packaging exception.
 
 ## Output Requirements
 
@@ -89,7 +90,8 @@ If the comparison gate has not passed, do not enter this stage.
 - selected device / package / speed result
 - source / constraint / IP / wrapper import result
 - minimum synthesis-ready project input
-- clear statement that the stage entered only after a clean `anlogic-signal-comparison` pass
+- clear statement that the stage entered only after a clean `anlogic-modelsim` pass
+- explicit statement that imported project inputs still match the released `anlogic-code-design` interface contract, especially LVDS top-level `P`-only port exposure and generate-free self-written engineering RTL under `src/`
 - fixed summary fields:
   - `current_stage`
   - `goal`
@@ -99,16 +101,14 @@ If the comparison gate has not passed, do not enter this stage.
   - `blocking_reason`
   - `next_action`
 
-## 2026-05-06 Rule: Hard-IP Identity And Legacy IP Compatibility
+## Hard-IP Compatibility
 
-- Before importing DDR hard-IP assets, lock these identities explicitly:
-  - board name
+- Before importing memory hard-IP assets, lock these identities explicitly:
   - device and package
-  - DDR generation
-  - whether DDR IO is owned by hard-IP top-level connection rather than normal board ADC/SDC enumeration
-- For AP111/AP110 class projects, do not treat DDR2 and DDR3 reference projects as drop-in interchangeable just because both are hard-IP based.
+  - memory generation
+  - whether IO is owned by the hard-IP top-level connection or normal project constraints
 - If a legacy packaged IP fails inside encrypted or packaged vendor sources during project creation or first synthesis, prefer this order:
   1. regenerate the same hard IP with the matching TD version for the same target device/package
   2. only if regeneration is not available or still blocked, evaluate a same-device validated replacement asset
-- Do not normalize "borrow IP from another project" as the default project-creation path; it is a fallback that must be called out as such in the stage conclusion.
-- If a historical TD layout is preserved instead of the standard `doc/src/tb/msim/prj/bit/constrain` layout, add an explicit mapping note so later stages know where evidence and ownership live.
+- Treat imported packaged IP as a documented fallback, not the default path.
+- If a nonstandard TD layout is preserved, add an explicit mapping note so later stages know where evidence and ownership live.

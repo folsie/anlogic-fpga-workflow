@@ -29,7 +29,7 @@
 
 ## 官方脚本来源
 
-以下结论依据 `D:\work\TD\6.2.1\scripts`：
+以下结论依据 `<TD_ROOT>\scripts`：
 
 - `DefaultFlow.tcl`
 - `SynIpFlow.tcl`
@@ -185,7 +185,7 @@ export_db ${prj_name}_gate.db
 
 ### 综合的上游
 
-- `anlogic-design`
+- `anlogic-project-creation`
 - `anlogic-project-creation`
 - 必要时 `anlogic-modelsim`
 

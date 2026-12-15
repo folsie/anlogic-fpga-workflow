@@ -15,11 +15,11 @@
 - `anlogic-needs-analysis`
 - `anlogic-code-design`
 - `anlogic-modelsim`
-- `anlogic-ip-tooling`
 - `anlogic-synthesis`
+
+专门的 IP tooling 可按项目需要作为可选扩展接入。
 
 ## 主要文件
 
 - `SKILL.md`：主说明
 - `references/td-project-command-map.md`：工程建立层与实现层命令边界
-- `references/primitive-selection-checklist.md`：primitive / wrapper 选择检查单

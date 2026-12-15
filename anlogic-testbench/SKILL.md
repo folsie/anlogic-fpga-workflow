@@ -1,9 +1,6 @@
 ---
 name: anlogic-testbench
 description: "安路 FPGA testbench skill。Use when: 需要消费 anlogic-code-design 的设计交付，生成 stimulus、monitor/checker、期望结果和通过判定口径，并把可运行输入交给 anlogic-modelsim。"
-argument-hint: "描述 DUT、接口、时钟复位、必测场景，以及来自 anlogic-code-design 的设计交付。"
-user-invocable: true
-disable-model-invocation: false
 ---
 
 # Anlogic FPGA Testbench Skill

@@ -30,7 +30,7 @@
 
 ## 官方脚本来源
 
-以下结论依据 `D:\work\TD\6.2.1\scripts`：
+以下结论依据 `<TD_ROOT>\scripts`：
 
 - `DefaultFlow.tcl`
 - `PRFlow.tcl`
